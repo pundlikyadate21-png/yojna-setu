@@ -1,0 +1,15 @@
+# DroughtSahayak AI - Dependencies
+# Install with: pip install -r requirements.txt
+
+streamlit>=1.30.0      # Web interface framework
+pandas>=2.0.0          # Data manipulation and table rendering
+pytest>=7.4.0          # Automated test runner and assertions
+groq>=0.11.0           # Groq LPU SDK for ultra-fast LLM & Vision inference
+google-genai>=0.1.0    # Google Gemini SDK (optional/fallback)
+chromadb>=0.4.22       # Local vector database for semantic search
+python-dotenv>=1.0.1   # Environment variable management
+Pillow>=10.0.0         # Image processing library for OCR uploads
+psycopg2-binary>=2.9.9 # PostgreSQL database adapter for production deployment
+reportlab>=5.0.0       # PDF generation for project reports
+markdown>=3.11.0       # Markdown text parsing for documentation and reports
+

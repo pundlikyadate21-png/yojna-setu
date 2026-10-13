@@ -1,0 +1,675 @@
+{
+    "_metadata": {
+        "description": "Structured scheme knowledge base for DroughtSahayak AI Phase 6/7.",
+        "data_warning": "POLICY: Only schemes with 'data_verified: true' and valid 'last_verified_date' are used for verified farmer recommendations. Schemes with 'data_verified: false' or 'is_expired: true' are strictly unverified prototype samples or historical records.",
+        "version": "3.0",
+        "last_updated": "2026-10-09",
+        "maintainer": "DroughtSahayak AI - Academic Prototype"
+    },
+    "schemes": [
+        {
+            "scheme_name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+            "purpose": "Comprehensive crop insurance scheme providing financial support and claim settlement to farmers suffering crop loss or damage arising out of unforeseen weather events including drought, dry spells, and unseasonal rainfall.",
+            "launched_by": "Central",
+            "assistance_type": "Crop Insurance",
+            "category": "PMFBY Crop Insurance, Panchnama & SDRF/NDRF Relief",
+            "source_type": "Central Ministry Portal",
+            "eligible_districts": "All",
+            "eligible_talukas": "All",
+            "eligible_crops": "Kharif: Soybean;Kharif: Cotton;Kharif: Jowar;Kharif: Bajra;Kharif: Rice;Kharif: Groundnut;Kharif: Tur (Pigeon Pea);Rabi: Wheat;Rabi: Gram (Chana);Rabi: Jowar",
+            "effective_period": "Annual Seasonal Cycles (Kharif / Rabi)",
+            "is_expired": false,
+            "insurance_required": false,
+            "official_url": "https://pmfby.gov.in",
+            "data_verified": true,
+            "last_verified_date": "2026-03-15",
+            "verification_source": "PMFBY Operational Guidelines, Ministry of Agriculture & Farmers Welfare, GoI (https://pmfby.gov.in)",
+            "eligibility_conditions": [
+                {
+                    "category": "Farmer Type",
+                    "condition_text": "All farmers including sharecroppers and tenant farmers growing notified crops in notified areas are eligible.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Enrolment Modality",
+                    "condition_text": "Loanee farmers with active Kisan Credit Card / crop loans are enrolled via bank; non-loanee farmers may enrol via CSC or National Crop Insurance Portal.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Seasonal Cut-Off",
+                    "condition_text": "Enrolment and premium payment must be completed before the notified seasonal cut-off date.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Farmer Premium Share",
+                    "condition_text": "Capped premium contribution: Kharif food/oilseeds 2.0%, Rabi food/oilseeds 1.5%, Annual commercial/horticultural crops 5.0%. (In Maharashtra, state subsidy covers portion of farmer share as per current GR).",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "72-Hour Intimation",
+                    "condition_text": "Localized calamities and post-harvest losses require mandatory intimation within 72 hours via Crop Insurance App or toll-free helpline.",
+                    "is_mandatory": true
+                }
+            ],
+            "documents": [
+                {
+                    "document_name": "Land Records (7/12 Extract & 8-A)",
+                    "description": "Valid land record extract showing survey number and ownership or registered tenant status.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Aadhaar Card",
+                    "description": "Mandatory biometric identity proof linked to bank account.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Bank Passbook / Cancelled Cheque",
+                    "description": "Active bank account details linked to Aadhaar (NPCI mapped) for Direct Benefit Transfer (DBT).",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Crop Sowing Certificate / Self-Declaration",
+                    "description": "Sowing declaration or certificate issued by Talathi / Gram Sevak confirming the crop sown.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Tenancy Agreement / Consent Letter",
+                    "description": "Registered agreement or landowner consent letter (required only for tenant/sharecropper farmers).",
+                    "is_mandatory": false
+                }
+            ]
+        },
+        {
+            "scheme_name": "Maharashtra State Drought Input Subsidy (NDRF/SDRF)",
+            "purpose": "Direct financial assistance and input subsidy provided by the Revenue and Forest / Disaster Management Department to farmers who suffer crop damage greater than 33% due to declared drought or severe rainfall deficit.",
+            "launched_by": "State",
+            "assistance_type": "Financial Aid",
+            "category": "PMFBY Crop Insurance, Panchnama & SDRF/NDRF Relief",
+            "source_type": "State Government Resolution (GR)",
+            "eligible_districts": "All",
+            "eligible_talukas": "Officially Declared Drought Talukas / Mandals",
+            "eligible_crops": "All",
+            "effective_period": "Drought Declaration Period (Gazetted by Revenue Dept)",
+            "is_expired": false,
+            "insurance_required": false,
+            "official_url": "https://maharashtra.gov.in",
+            "data_verified": true,
+            "last_verified_date": "2026-03-10",
+            "verification_source": "Maharashtra Disaster Relief Manual & SDRF Guidelines, Relief & Rehabilitation Department, Govt. of Maharashtra (https://maharashtra.gov.in)",
+            "eligibility_conditions": [
+                {
+                    "category": "Drought Notification",
+                    "condition_text": "Farm land must fall within a revenue taluka or circle officially declared as drought-affected in the state Government Resolution (GR).",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Damage Threshold",
+                    "condition_text": "Crop loss must exceed 33% as verified by the joint field survey (Panchnama) conducted by Revenue, Agriculture, and Zilla Parishad officials.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Landholding Limit",
+                    "condition_text": "Assistance is disbursed up to a maximum ceiling of 2 hectares per farmer as per State Disaster Response Fund (SDRF) norms.",
+                    "is_mandatory": true
+                }
+            ],
+            "documents": [
+                {
+                    "document_name": "Land Records (7/12 Extract & 8-A)",
+                    "description": "Updated computerized 7/12 extract reflecting current land ownership.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Aadhaar Card",
+                    "description": "Aadhaar card for DBT authentication.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Aadhaar-Linked Bank Account Passbook",
+                    "description": "Bank account copy seeded with NPCI Aadhaar bridge.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Joint Panchnama Loss Assessment Copy",
+                    "description": "Field crop damage assessment signed by Talathi and Agriculture Assistant.",
+                    "is_mandatory": true
+                }
+            ]
+        },
+        {
+            "scheme_name": "Maharashtra State Drought Crop Loan Restructuring & Recovery Moratorium",
+            "purpose": "Restructuring of short-term agricultural crop loans into medium-term loans (3 to 5 years) with a one-year moratorium and temporary stay on coercive recovery measures in officially declared drought talukas.",
+            "launched_by": "State",
+            "assistance_type": "Loan Waiver",
+            "category": "Agricultural Loan Restructuring & Recovery Postponement",
+            "source_type": "State Government Resolution (GR)",
+            "eligible_districts": "All",
+            "eligible_talukas": "Officially Declared Drought Talukas",
+            "eligible_crops": "All",
+            "effective_period": "Drought Notification Period (1 Year Relief Window)",
+            "is_expired": false,
+            "insurance_required": false,
+            "official_url": "https://maharashtra.gov.in",
+            "data_verified": true,
+            "last_verified_date": "2026-03-20",
+            "verification_source": "State Level Bankers' Committee (SLBC) Maharashtra & Revenue Dept Drought GR (https://maharashtra.gov.in)",
+            "eligibility_conditions": [
+                {
+                    "category": "Drought Declaration",
+                    "condition_text": "Farmer must reside in an officially gazetted drought-affected taluka or circle.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Loan Status",
+                    "condition_text": "Short-term crop loan (KCC / Kharif/Rabi) disbursed by commercial, regional rural (RRB), or district central cooperative (DCCB) banks.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Bank Restructuring Application",
+                    "condition_text": "Farmer must submit restructuring consent to their lending bank branch within the notified timeline.",
+                    "is_mandatory": true
+                }
+            ],
+            "documents": [
+                {
+                    "document_name": "Kisan Credit Card (KCC) / Loan Account Statement",
+                    "description": "Current loan passbook or statement from lending bank.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "7/12 and 8-A Land Extract",
+                    "description": "Digital land record confirming agricultural holding.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Aadhaar Card",
+                    "description": "Farmer identity verification.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Drought Declaration Certificate / Talathi Panchnama",
+                    "description": "Certificate from Talathi confirming residence in drought circle.",
+                    "is_mandatory": true
+                }
+            ]
+        },
+        {
+            "scheme_name": "Mukhyamantri Baliraja Vij Savlat Yojana & Drought Disconnection Stay",
+            "purpose": "Provides agricultural electricity tariff concessions and places a stay on disconnection of agricultural pump electricity connections for non-payment of dues in drought-affected areas.",
+            "launched_by": "State",
+            "assistance_type": "Input Subsidy",
+            "category": "Agricultural Pump Electricity Concessions",
+            "source_type": "MSEDCL Notification",
+            "eligible_districts": "All",
+            "eligible_talukas": "All Notified Agricultural Consumers / Drought Talukas",
+            "eligible_crops": "All",
+            "effective_period": "Ongoing State Energy Concession & Drought Orders",
+            "is_expired": false,
+            "insurance_required": false,
+            "official_url": "https://www.mahadiscom.in",
+            "data_verified": true,
+            "last_verified_date": "2026-03-18",
+            "verification_source": "MSEDCL Circulars & Energy Department Government Resolutions, Govt of Maharashtra (https://www.mahadiscom.in)",
+            "eligibility_conditions": [
+                {
+                    "category": "Consumer Type",
+                    "condition_text": "Must be an active agricultural pump consumer (LT Agricultural) registered with MSEDCL / Mahavitaran.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Pump Capacity",
+                    "condition_text": "Applicable for agricultural pump connections (up to 7.5 HP or as notified in the current GR).",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Disconnection Moratorium",
+                    "condition_text": "In officially drought-declared circles, power utilities are instructed to refrain from disconnecting farm pumps during the drought season.",
+                    "is_mandatory": true
+                }
+            ],
+            "documents": [
+                {
+                    "document_name": "MSEDCL Agricultural Electricity Consumer Bill",
+                    "description": "Recent electricity bill showing Consumer Number (12 digits) and billing unit (BU).",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "7/12 Land Record Extract",
+                    "description": "Proof of agricultural land where pump is energized.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Aadhaar Card",
+                    "description": "Identity proof of registered consumer.",
+                    "is_mandatory": true
+                }
+            ]
+        },
+        {
+            "scheme_name": "Drought-Declared Talukas Land Revenue (Shetshara) Suspension & Exam Fee Waiver",
+            "purpose": "Suspension / waiver of agricultural land revenue (Jamin Mehsul / Shetshara) and waiver of examination fees for school and college students belonging to farming families in drought-declared talukas.",
+            "launched_by": "State",
+            "assistance_type": "Financial Aid",
+            "category": "Land Revenue & Education Concessions",
+            "source_type": "State Government Resolution (GR)",
+            "eligible_districts": "All",
+            "eligible_talukas": "Officially Declared Drought Talukas",
+            "eligible_crops": "All",
+            "effective_period": "Academic Year & Drought Notification Period",
+            "is_expired": false,
+            "insurance_required": false,
+            "official_url": "https://maharashtra.gov.in",
+            "data_verified": true,
+            "last_verified_date": "2026-03-22",
+            "verification_source": "Revenue and Higher & Technical Education Department GRs, Govt of Maharashtra (https://maharashtra.gov.in)",
+            "eligibility_conditions": [
+                {
+                    "category": "Geographic Eligibility",
+                    "condition_text": "Farmer and student must be residents of talukas officially notified as drought-affected.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Student Category",
+                    "condition_text": "Waiver of state board, university, and technical exam fees for wards of cultivators in affected areas.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Land Revenue Stay",
+                    "condition_text": "Talathi and Tehsil offices stay recovery of annual land cess and village revenue during the declared drought period.",
+                    "is_mandatory": true
+                }
+            ],
+            "documents": [
+                {
+                    "document_name": "Drought Area Resident / Talathi Certificate",
+                    "description": "Certificate from Talathi confirming farming family in drought taluka.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "7/12 Extract of Parents / Cultivator",
+                    "description": "Land records showing farmer status.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Student College / School ID & Bonafide Certificate",
+                    "description": "Enrollment proof for examination fee waiver.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Aadhaar Card",
+                    "description": "Identity verification.",
+                    "is_mandatory": true
+                }
+            ]
+        },
+        {
+            "scheme_name": "MGNREGA 150-Day Drought Employment Guarantee & Farm Water Works",
+            "purpose": "Expanded 150 days of guaranteed wage employment (enhanced from 100 days) in notified drought talukas, with priority on individual farm ponds (Shet-tale), continuous contour trenches (CCT), and Matoshree panand raste.",
+            "launched_by": "Central",
+            "assistance_type": "Employment",
+            "category": "MGNREGA & Water Conservation Works",
+            "source_type": "State Government Resolution (GR)",
+            "eligible_districts": "All",
+            "eligible_talukas": "Officially Declared Drought Talukas",
+            "eligible_crops": "All",
+            "effective_period": "Drought Fiscal Year Window",
+            "is_expired": false,
+            "insurance_required": false,
+            "official_url": "https://nrega.nic.in",
+            "data_verified": true,
+            "last_verified_date": "2026-03-25",
+            "verification_source": "Employment Guarantee Scheme (EGS) Department, Govt. of Maharashtra & MoRD (https://nrega.nic.in)",
+            "eligibility_conditions": [
+                {
+                    "category": "Household Eligibility",
+                    "condition_text": "Any adult member of a rural household willing to do unskilled manual labour in a drought-declared area.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Job Card",
+                    "condition_text": "Must hold an active MGNREGA / EGS job card issued by the Gram Panchayat.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "150-Day Drought Window",
+                    "condition_text": "Permits up to 50 additional days of employment per household over the standard 100-day cap upon central/state notification.",
+                    "is_mandatory": true
+                }
+            ],
+            "documents": [
+                {
+                    "document_name": "MGNREGA Job Card",
+                    "description": "Official job card issued by Gram Panchayat.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Aadhaar-Linked Bank / Post Office Account",
+                    "description": "Bank account details for weekly direct DBT wage payments.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Aadhaar Card",
+                    "description": "Identity verification proof.",
+                    "is_mandatory": true
+                }
+            ]
+        },
+        {
+            "scheme_name": "Emergency Drinking Water Supply by Government Tankers (Scarcity Talukas)",
+            "purpose": "Deployment of government and hired drinking-water tankers to drought-affected villages and wadis facing acute groundwater depletion, managed under District Scarcity Action Plans.",
+            "launched_by": "State",
+            "assistance_type": "Financial Aid",
+            "category": "Fodder & Drinking-Water Assistance",
+            "source_type": "District Collector Circular",
+            "eligible_districts": "All",
+            "eligible_talukas": "Scarcity & Drought Affected Villages / Wadis",
+            "eligible_crops": "All",
+            "effective_period": "Summer & Drought Scarcity Season",
+            "is_expired": false,
+            "insurance_required": false,
+            "official_url": "https://mjp.maharashtra.gov.in",
+            "data_verified": true,
+            "last_verified_date": "2026-03-26",
+            "verification_source": "Water Supply and Sanitation Department, Govt. of Maharashtra & District Collectorates (https://maharashtra.gov.in)",
+            "eligibility_conditions": [
+                {
+                    "category": "Village Scarcity Criterion",
+                    "condition_text": "Village / wadi where existing public borewells, wells, or piped water schemes have run dry.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Gram Panchayat Resolution",
+                    "condition_text": "Gram Panchayat must pass a formal resolution requesting tanker water supply, verified by the Block Development Officer (BDO).",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Tehsildar / Sub-Divisional Officer Sanction",
+                    "condition_text": "Sanctioned by Sub-Divisional Magistrate / District Collector based on groundwater survey.",
+                    "is_mandatory": true
+                }
+            ],
+            "documents": [
+                {
+                    "document_name": "Gram Panchayat Resolution for Water Scarcity",
+                    "description": "Formal Gram Sabha resolution requesting emergency drinking water.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Groundwater Survey / GSDA Report",
+                    "description": "Technical report on local water source depletion.",
+                    "is_mandatory": true
+                }
+            ]
+        },
+        {
+            "scheme_name": "Government Cattle Fodder Camps (Chara Chhavani) & Fodder Subsidy",
+            "purpose": "Provision of government-subsidized cattle fodder camps (Chara छावणी), silage distribution, and fodder seeds to protect livestock during severe drought conditions in vulnerable talukas.",
+            "launched_by": "State",
+            "assistance_type": "Financial Aid",
+            "category": "Fodder & Drinking-Water Assistance",
+            "source_type": "State Government Resolution (GR)",
+            "eligible_districts": "Ahmednagar;Beed;Chhatrapati Sambhajinagar;Dharashiv;Jalna;Latur;Nanded;Parbhani;Solapur;Sangli;Satara;Pune;Buldhana;Nashik;Dhule;Jalgaon",
+            "eligible_talukas": "Drought-Notified Cattle Camp Talukas",
+            "eligible_crops": "All",
+            "effective_period": "Drought Scarcity Period",
+            "is_expired": false,
+            "insurance_required": false,
+            "official_url": "https://ahd.maharashtra.gov.in",
+            "data_verified": true,
+            "last_verified_date": "2026-03-28",
+            "verification_source": "Department of Animal Husbandry, Dairy Development & Fisheries, Govt. of Maharashtra (https://ahd.maharashtra.gov.in)",
+            "eligibility_conditions": [
+                {
+                    "category": "Livestock Ownership",
+                    "condition_text": "Farmer must own registered large cattle (cows, buffaloes, bullocks) or small ruminants in drought-notified taluka.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Ear-Tagging & Health Registration",
+                    "condition_text": "Cattle must have Bharat Pashudhan (INAPH) 12-digit ear tags for admission into government fodder camps.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Capped Cattle Entry",
+                    "condition_text": "Maximum cattle ceiling per farming family as gazetted in the respective district collector circular.",
+                    "is_mandatory": true
+                }
+            ],
+            "documents": [
+                {
+                    "document_name": "7/12 Land Record Extract",
+                    "description": "Proof of agricultural holding in drought taluka.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Aadhaar Card",
+                    "description": "Identity proof of farmer.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Bharat Pashudhan Cattle Ear-Tag Registration Card",
+                    "description": "INAPH livestock health and vaccination record.",
+                    "is_mandatory": true
+                }
+            ]
+        },
+        {
+            "scheme_name": "Nanaji Deshmukh Krishi Sanjivani Yojana (PoCRA)",
+            "purpose": "Climate-Resilient Agriculture project supported by Government of Maharashtra and World Bank to promote soil health, water security, drought-proofing, and micro-irrigation in vulnerable agricultural regions.",
+            "launched_by": "State",
+            "assistance_type": "Input Subsidy",
+            "category": "MGNREGA & Water Conservation Works",
+            "source_type": "Departmental Notification",
+            "eligible_districts": "Aurangabad (Chhatrapati Sambhajinagar);Jalna;Beed;Osmanabad (Dharashiv);Latur;Nanded;Parbhani;Hingoli;Buldhana;Akola;Amravati;Washim;Yavatmal;Wardha;Jalgaon",
+            "eligible_talukas": "5,142 Notified Climate-Vulnerable Villages",
+            "eligible_crops": "All",
+            "effective_period": "Multi-Year Project (Phase II Active)",
+            "is_expired": false,
+            "insurance_required": false,
+            "official_url": "https://mahapocra.gov.in",
+            "data_verified": true,
+            "last_verified_date": "2026-03-01",
+            "verification_source": "PoCRA Project Implementation Plan, Agriculture Department, Govt. of Maharashtra (https://mahapocra.gov.in)",
+            "eligibility_conditions": [
+                {
+                    "category": "Geographic Scope",
+                    "condition_text": "Farm land must be situated in one of the project-notified climate-vulnerable villages across 15 designated districts in Marathwada, Vidarbha, and Jalgaon.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Farmer Priority",
+                    "condition_text": "Priority accorded to small and marginal farmers (holding up to 2 hectares / 5 acres of land).",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Online DBT Registration",
+                    "condition_text": "Individual activities (farm ponds, shade nets, drip/sprinkler) require registration on DBT-PoCRA portal; Farmer Producer Companies/SHGs require collective verification.",
+                    "is_mandatory": true
+                }
+            ],
+            "documents": [
+                {
+                    "document_name": "Digital 7/12 and 8-A Extract",
+                    "description": "Computerized land records from Mahabhulekh.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Aadhaar Card",
+                    "description": "Biometric ID for DBT verification.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Bank Passbook",
+                    "description": "Active bank account seeded with Aadhaar.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Electricity Bill / Water Source Proof",
+                    "description": "Required for micro-irrigation and pump subsidies.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Caste Certificate",
+                    "description": "Required for SC/ST category differential subsidy benefits.",
+                    "is_mandatory": false
+                }
+            ]
+        },
+        {
+            "scheme_name": "PM-KISAN Samman Nidhi",
+            "purpose": "Central sector income support scheme providing direct financial transfer of Rs. 6,000 per year in three equal four-monthly installments to all landholding farmer families across the country.",
+            "launched_by": "Central",
+            "assistance_type": "Financial Aid",
+            "category": "General Agriculture Assistance",
+            "source_type": "Central Ministry Portal",
+            "eligible_districts": "All",
+            "eligible_talukas": "All",
+            "eligible_crops": "All",
+            "effective_period": "Active (Permanent Central Scheme)",
+            "is_expired": false,
+            "insurance_required": false,
+            "official_url": "https://pmkisan.gov.in",
+            "data_verified": true,
+            "last_verified_date": "2026-03-01",
+            "verification_source": "Operational Guidelines, PM-KISAN Portal, Department of Agriculture & Farmers Welfare, GoI (https://pmkisan.gov.in)",
+            "eligibility_conditions": [
+                {
+                    "category": "Land Ownership",
+                    "condition_text": "Farmer family must hold cultivable land registered in their name in the state revenue records.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "e-KYC Requirement",
+                    "condition_text": "Mandatory completion of biometric or OTP-based Aadhaar e-KYC on the PM-KISAN portal.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Statutory Exclusions",
+                    "condition_text": "Institutional landholders, current/former constitutional post holders, serving/retired government employees (excluding Multi-Tasking Staff/Class IV), and income tax payers in the last assessment year are strictly excluded.",
+                    "is_mandatory": true
+                }
+            ],
+            "documents": [
+                {
+                    "document_name": "Land Record (7/12 Extract / Khatauni)",
+                    "description": "Valid computerized record of rights showing landholding in applicant's name.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Aadhaar Card",
+                    "description": "Aadhaar identity proof with mobile number linked for OTP.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Aadhaar-Seeded Bank Account",
+                    "description": "Bank account verified through NPCI Aadhaar mapper for DBT.",
+                    "is_mandatory": true
+                }
+            ]
+        },
+        {
+            "scheme_name": "Namo Shetkari Mahasanman Nidhi Yojana",
+            "purpose": "Maharashtra state government companion scheme providing an additional Rs. 6,000 per year in three installments to eligible PM-KISAN beneficiaries, raising total direct income support to Rs. 12,000 per year.",
+            "launched_by": "State",
+            "assistance_type": "Financial Aid",
+            "category": "General Agriculture Assistance",
+            "source_type": "State Government Resolution (GR)",
+            "eligible_districts": "All",
+            "eligible_talukas": "All",
+            "eligible_crops": "All",
+            "effective_period": "Active (State Budgetary Scheme)",
+            "is_expired": false,
+            "insurance_required": false,
+            "official_url": "https://mahadbt.maharashtra.gov.in",
+            "data_verified": true,
+            "last_verified_date": "2026-03-05",
+            "verification_source": "Government Resolution, Agriculture Department, Govt. of Maharashtra (https://mahadbt.maharashtra.gov.in)",
+            "eligibility_conditions": [
+                {
+                    "category": "PM-KISAN Linkage",
+                    "condition_text": "Farmer must be an approved, active beneficiary of the PM-KISAN scheme in Maharashtra.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Aadhaar DBT Seeding",
+                    "condition_text": "Bank account must be seeded and verified on Mahadbt / PFMS portal.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Land Verification",
+                    "condition_text": "Land details must be verified against computerized Mahabhulekh land records.",
+                    "is_mandatory": true
+                }
+            ],
+            "documents": [
+                {
+                    "document_name": "PM-KISAN Registration / Beneficiary ID",
+                    "description": "Valid PM-KISAN registration identifier.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Aadhaar Card",
+                    "description": "Aadhaar identity card.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Aadhaar-Linked Bank Account Passbook",
+                    "description": "Bank passbook linked with NPCI mapper.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "7/12 Land Record Extract",
+                    "description": "Maharashtra digital land record extract.",
+                    "is_mandatory": true
+                }
+            ]
+        },
+        {
+            "scheme_name": "Maharashtra Historical Farm Loan Waiver (Special Drought Window Prototype)",
+            "purpose": "Historical debt relief and incentive subsidy scheme for overdue crop loans (CSMSSY/MJPSKY demonstration). Maintained as an unverified prototype record to demonstrate non-active scheme filtering.",
+            "launched_by": "State",
+            "assistance_type": "Loan Waiver",
+            "category": "Agricultural Loan Restructuring & Recovery Postponement",
+            "source_type": "State Government Resolution (GR)",
+            "eligible_districts": "All",
+            "eligible_talukas": "All",
+            "eligible_crops": "All",
+            "effective_period": "Historical / Prior Fiscal Cycle (Expired Prototype)",
+            "is_expired": true,
+            "insurance_required": false,
+            "official_url": "https://mjpsky.maharashtra.gov.in",
+            "data_verified": false,
+            "last_verified_date": null,
+            "verification_source": "Illustrative Prototype Record — Historical Reference (Requires New State GR Verification)",
+            "eligibility_conditions": [
+                {
+                    "category": "Historical Cut-Off",
+                    "condition_text": "Crop loan overdue within the historical cut-off date specified in previous debt waiver resolutions.",
+                    "is_mandatory": true
+                },
+                {
+                    "category": "Exclusion Criteria",
+                    "condition_text": "Institutional borrowers, elected representatives, and income-tax paying agriculturists are not eligible.",
+                    "is_mandatory": true
+                }
+            ],
+            "documents": [
+                {
+                    "document_name": "Bank Loan Passbook / Overdue Statement",
+                    "description": "Statement from primary agricultural credit society (PACS) or bank.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "Aadhaar Card & Consent Form",
+                    "description": "Biometric authentication at CSC center.",
+                    "is_mandatory": true
+                },
+                {
+                    "document_name": "7/12 Extract",
+                    "description": "Land ownership record.",
+                    "is_mandatory": true
+                }
+            ]
+        }
+    ]
+}

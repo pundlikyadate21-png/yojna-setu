@@ -1,0 +1,21 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# Environment Configuration and Secrets (CRITICAL: NEVER COMMIT SECRETS)
+.env
+*.env.local
+
+# Database local runtime files
+*.sqlite3-journal
+
+# Operating System Files
+.DS_Store
+Thumbs.db
