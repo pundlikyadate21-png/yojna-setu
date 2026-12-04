@@ -3,12 +3,12 @@
 
 <div align="center">
 
-[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-3776ABstyle=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Frontend-Streamlit%201.30+-FF4B4Bstyle=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![Groq](https://img.shields.io/badge/AI%20Engine-Groq%20LLM-F55036style=for-the-badge&logo=groq&logoColor=white)](https://console.groq.com/)
-[![ChromaDB](https://img.shields.io/badge/Vector%20DB-ChromaDB-fc60a8style=for-the-badge&logo=databricks&logoColor=white)](https://www.trychroma.com/)
-[![Dual DB](https://img.shields.io/badge/Database-SQLite%20%7C%20PostgreSQL-336791style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svgstyle=for-the-badge)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Frontend-Streamlit%201.30+-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Groq](https://img.shields.io/badge/AI%20Engine-Groq%20LLM-F55036?style=for-the-badge&logo=groq&logoColor=white)](https://console.groq.com/)
+[![ChromaDB](https://img.shields.io/badge/Vector%20DB-ChromaDB-fc60a8?style=for-the-badge&logo=databricks&logoColor=white)](https://www.trychroma.com/)
+[![Dual DB](https://img.shields.io/badge/Database-SQLite%20%7C%20PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
 <br/>
 
