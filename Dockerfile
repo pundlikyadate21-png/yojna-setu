@@ -1,4 +1,4 @@
-# 🌾 DroughtSahayak AI — Production Dockerfile
+# 🌾 Yojna Setu AI — Production Dockerfile
 FROM python:3.12-slim
 
 # Set environment variables

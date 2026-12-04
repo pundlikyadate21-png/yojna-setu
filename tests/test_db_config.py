@@ -16,7 +16,7 @@ def test_default_sqlite_configuration():
     with patch.dict(os.environ, {}, clear=True):
         config = get_db_config()
         assert config["db_type"] == "sqlite"
-        assert config["sqlite_path"].endswith("drought_sahayak.db")
+        assert config["sqlite_path"].endswith("yojna_setu.db")
         assert not is_postgres_configured()
 
 

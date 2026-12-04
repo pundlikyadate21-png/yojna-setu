@@ -3,7 +3,7 @@ document_checker.py — Document Readiness and Multimodal AI Document Inspector.
 
 Features:
   1. Standard farmer document repository & scheme document retrieval.
-  2. In-memory multimodal OCR inspection using Gemini 2.5 Flash Vision.
+  2. In-memory multimodal OCR inspection using Groq LLM Vision.
   3. Strict zero-retention privacy policy and non-authenticity disclaimer.
   4. File size and format validation with safe in-memory processing.
 """
@@ -69,7 +69,7 @@ def get_documents_for_scheme(
 
 def analyze_document_with_ai(image_file, expected_doc_type: str) -> Tuple[bool, str]:
     """
-    Takes an image file buffer and inspects it in-memory using Gemini Vision
+    Takes an image file buffer and inspects it in-memory using Groq Vision
     to verify if the visual layout and text superficially match expected_doc_type.
     
     Safety, Security & Privacy:
@@ -122,7 +122,7 @@ def analyze_document_with_ai(image_file, expected_doc_type: str) -> Tuple[bool, 
         logger.warning("Invalid image file uploaded: %s", type(e).__name__)
         return False, f"Invalid or unreadable image file: {str(e)}"
 
-    provider_name = "Groq" if use_groq else "Gemini"
+    provider_name = "Groq"
     try:
         prompt = f"""
 Analyze the provided document image. Does it appear to be a '{expected_doc_type}'? 
@@ -156,7 +156,7 @@ CRITICAL PRIVACY & SAFETY RULES:
         else:
             client = genai.Client(api_key=active_key)
             response = client.models.generate_content(
-                model=os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"),
+                model=os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),
                 contents=[prompt, img]
             )
             result_text = response.text.strip()

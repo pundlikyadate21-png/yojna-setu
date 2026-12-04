@@ -22,7 +22,7 @@ def test_generate_answer_empty_context(mock_retrieve):
 @patch("utils.rag_engine.retrieve_context")
 @patch("utils.rag_engine.os.environ.get")
 def test_generate_answer_fallback_no_api_key(mock_env_get, mock_retrieve):
-    """Test fallback behavior when GEMINI_API_KEY is not set."""
+    """Test fallback behavior when GROQ_API_KEY is not set."""
     # Mock missing API key
     mock_env_get.return_value = None
     
@@ -44,7 +44,7 @@ def test_generate_answer_fallback_no_api_key(mock_env_get, mock_retrieve):
 @patch("utils.rag_engine.os.environ.get")
 @patch("utils.rag_engine.genai.Client")
 def test_generate_answer_api_success(mock_client_class, mock_env_get, mock_retrieve):
-    """Test successful generation using the Gemini API."""
+    """Test successful generation using the Groq API."""
     mock_env_get.return_value = "fake_key"
     
     mock_retrieve.return_value = (
@@ -130,7 +130,7 @@ def test_generate_answer_marathi_empty_context(mock_retrieve):
 @patch("utils.rag_engine.retrieve_context")
 @patch("utils.rag_engine.os.environ.get")
 def test_generate_answer_marathi_fallback_no_api_key(mock_env_get, mock_retrieve):
-    """Test Marathi fallback behavior when GEMINI_API_KEY is not set."""
+    """Test Marathi fallback behavior when GROQ_API_KEY is not set."""
     mock_env_get.return_value = None
     mock_retrieve.return_value = (
         ["Scheme Name: PMFBY\nPurpose: Crop Insurance"],

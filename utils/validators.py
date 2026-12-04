@@ -1,5 +1,5 @@
 """
-validators.py — Data validation module for DroughtSahayak AI.
+validators.py — Data validation module for Yojna Setu AI.
 
 This module ensures:
   1. Scheme records adhere to strict quality rules (official URLs, verified dates, categories).

@@ -13,7 +13,7 @@ except ImportError:
 
 
 def get_db_path() -> Path:
-    return Path(__file__).parent.parent / "data" / "drought_sahayak.db"
+    return Path(__file__).parent.parent / "data" / "yojna_setu.db"
 
 
 def get_chroma_path() -> Path:

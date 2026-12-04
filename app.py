@@ -1,5 +1,5 @@
 """
-app.py — DroughtSahayak AI: Modernized UI & Guided Step-by-Step Farmer Assistance Workflow.
+app.py — Yojna Setu AI: Modernized UI & Guided Step-by-Step Farmer Assistance Workflow.
 
 Features:
   - Modern Agricultural Theme: Natural greens, cream backgrounds, and earthy harvest accents.
@@ -11,7 +11,7 @@ Features:
       * Step 4: Potentially Relevant Assistance (Explainable matching results)
   - Full Navigation: Continue, Back, and Start Again with answer preservation and revalidation.
   - Dual SQLite & PostgreSQL Database Architecture
-  - Grounded RAG Assistant (Gemini 2.5 Flash + ChromaDB)
+  - Grounded RAG Assistant (Groq LLM + ChromaDB)
   - Interactive Document Readiness Checklist & Multimodal AI Inspector
 """
 
@@ -1251,11 +1251,12 @@ include_expired_box = False
 
 st.sidebar.info(f"**{t('trust_guarantee_title')}**: {t('trust_guarantee_text')}")
 
-# Check environment or session state for API key
-# Retrieve Groq API key from environment
+# Retrieve Groq API key for the RAG assistant (preferred)
 _groq_key = os.getenv("GROQ_API_KEY", "").strip()
-if _groq_key:
-    os.environ["GROQ_API_KEY"] = _groq_key
+_env_groq = os.getenv("GROQ_API_KEY", "").strip()
+_active_groq = st.session_state.get("groq_api_key_input", _groq_key) or _groq_key
+if _active_groq:
+    os.environ["GROQ_API_KEY"] = _active_groq
     st.sidebar.success("Groq API key loaded.")
 else:
     st.sidebar.info("Groq API key not set.")
@@ -1266,27 +1267,29 @@ try:
 except ImportError:
     st.sidebar.error(t("chroma_missing"))
 
-# Retrieve Gemini API key for the optional RAG assistant
-_env_key = os.getenv("GEMINI_API_KEY", "").strip()
-_active_key = st.session_state.get("gemini_api_key_input", _env_key) or _env_key
-
-
-with st.sidebar.expander(t("api_key_expander"), expanded=(not bool(_active_key))):
+with st.sidebar.expander(t("api_key_expander"), expanded=(not bool(_active_groq))):
     st.markdown(t("api_key_desc"))
     entered_key = st.text_input(
         t("api_key_label"),
-        value=_active_key,
+        value=_active_groq,
         type="password",
-        key="gemini_api_key_input",
+        key="groq_api_key_input",
         help=t("api_key_help"),
     )
-    if entered_key.strip() and entered_key.strip() != _env_key:
-        os.environ["GEMINI_API_KEY"] = entered_key.strip()
-        save_col1, save_col2 = st.columns([1, 1])
+    if entered_key.strip() and entered_key.strip() != _groq_key:
+        os.environ["GROQ_API_KEY"] = entered_key.strip()
+        save_col1, _ = st.columns([1, 1])
         if save_col1.button(t("save_env_btn"), use_container_width=True):
             env_path = os.path.join(os.path.dirname(__file__), ".env")
+            lines = []
+            if os.path.exists(env_path):
+                with open(env_path, "r", encoding="utf-8") as f:
+                    lines = [ln for ln in f.read().splitlines() if not ln.startswith("GROQ_API_KEY=") and not ln.startswith("GROQ_API_KEY=")]
+            lines.insert(0, f"GROQ_API_KEY={entered_key.strip()}")
+            if not any(ln.startswith("DB_TYPE=") for ln in lines):
+                lines.append("DB_TYPE=sqlite")
             with open(env_path, "w", encoding="utf-8") as f:
-                f.write(f"GEMINI_API_KEY={entered_key.strip()}\nDB_TYPE=sqlite\n")
+                f.write("\n".join(lines) + "\n")
             st.sidebar.success(t("saved_env_msg"))
             st.rerun()
 

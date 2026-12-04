@@ -1,5 +1,5 @@
 """
-db_config.py — Database Configuration and Environment Manager for DroughtSahayak AI.
+db_config.py — Database Configuration and Environment Manager for Yojna Setu AI.
 
 This module provides a unified configuration interface for database connections.
 It supports:
@@ -38,13 +38,13 @@ def get_db_config() -> Dict[str, Any]:
 
     # Default SQLite path
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    default_sqlite_path = os.path.join(base_dir, "data", "drought_sahayak.db")
+    default_sqlite_path = os.path.join(base_dir, "data", "yojna_setu.db")
     sqlite_path = os.getenv("SQLITE_DB_PATH", default_sqlite_path)
 
     # Postgres parameters
     pg_host = os.getenv("DB_HOST", "localhost")
     pg_port = os.getenv("DB_PORT", "5432")
-    pg_name = os.getenv("DB_NAME", "drought_sahayak")
+    pg_name = os.getenv("DB_NAME", "yojna_setu")
     pg_user = os.getenv("DB_USER", "postgres")
     pg_pass = os.getenv("DB_PASSWORD", "")
 

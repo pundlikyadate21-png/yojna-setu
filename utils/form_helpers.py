@@ -1,5 +1,5 @@
 """
-form_helpers.py — Dropdown options and geographic mappings for DroughtSahayak AI.
+form_helpers.py — Dropdown options and geographic mappings for Yojna Setu AI.
 
 This module provides:
   1. List of 36 Maharashtra districts

@@ -1,5 +1,5 @@
 """
-data_loader.py — Scheme data loading and query engine for DroughtSahayak AI.
+data_loader.py — Scheme data loading and query engine for Yojna Setu AI.
 
 Features:
   - Connects to normalized SQLite / PostgreSQL database.

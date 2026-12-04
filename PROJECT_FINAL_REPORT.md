@@ -16,7 +16,7 @@ Maharashtra faces recurring severe droughts, particularly across the Marathwada 
 3. **Digital & Language Divide:** Complex English and bureaucratic Marathi portals confuse rural farmers with low digital literacy.
 4. **Document Ineligibility:** Farmers arrive at Tehsil or Talathi offices with incomplete documentation, wasting critical time and money during agricultural crises.
 
-**Yojna Setu AI** is an intelligent, explainable, and grounded AI relief assistance system designed to bridge this last-mile gap. It combines **deterministic rule-based matching**, **state-of-the-art grounded Retrieval-Augmented Generation (RAG) via Google Gemini 3.8/2.5 Flash**, **multimodal in-memory computer vision for document readiness**, and **full Marathi-English bilingual localization** to provide transparent, trustworthy assistance to drought-affected farmers.
+**Yojna Setu AI** is an intelligent, explainable, and grounded AI relief assistance system designed to bridge this last-mile gap. It combines **deterministic rule-based matching**, **state-of-the-art grounded Retrieval-Augmented Generation (RAG) via Groq (Llama/Qwen)**, **multimodal in-memory computer vision for document readiness**, and **full Marathi-English bilingual localization** to provide transparent, trustworthy assistance to drought-affected farmers.
 
 ---
 
@@ -26,9 +26,9 @@ The system leverages a synergistic stack of generative AI, vector search, relati
 
 | Component / Layer | Technology / Model / Library | Version / Endpoint | Exact Role in Yojna Setu AI |
 |---|---|---|---|
-| **Primary Large Language Model (LLM)** | **Google Gemini 3.8 Flash** (`gemini-3.8-flash`) | Google GenAI API v1 / 2026 Model Family | Powers grounded conversational reasoning in the RAG pipeline. Synthesizes contextual answers with strict anti-hallucination guardrails in English and fluent Marathi. |
-| **Multimodal Vision Model** | **Google Gemini 3.8 Flash Vision** (`gemini-3.8-flash`) | Multimodal Content Generation (`models.generate_content`) | Inspects uploaded crop damage panchnamas, 7/12 extracts, and Aadhaar cards in-memory to check visual layout conformity without storing private images. |
-| **Official AI SDK** | `google-genai` | `google-genai>=0.1.0` | Google's unified Python SDK for authenticating and querying Gemini models (`from google import genai`, `client.models.generate_content`). |
+| **Primary Large Language Model (LLM)** | **Groq LLM** (`llama-3.3-70b-versatile`) | Google GenAI API v1 / 2026 Model Family | Powers grounded conversational reasoning in the RAG pipeline. Synthesizes contextual answers with strict anti-hallucination guardrails in English and fluent Marathi. |
+| **Multimodal Vision Model** | **Groq Vision (Llama 4 Scout)** (`llama-3.3-70b-versatile`) | Multimodal Content Generation (`models.generate_content`) | Inspects uploaded crop damage panchnamas, 7/12 extracts, and Aadhaar cards in-memory to check visual layout conformity without storing private images. |
+| **Official AI SDK** | `google-genai` | `google-genai>=0.1.0` | Google's unified Python SDK for authenticating and querying Groq models (`from google import genai`, `client.models.generate_content`). |
 | **Vector Database & Search API** | **ChromaDB** (`chromadb`) | `chromadb>=0.4.22` (Local Persistent Client) | Performs cosine and L2 similarity semantic vector retrieval on verified scheme text chunks (`data/chroma_db`). Operates 100% locally with zero external API fees for vector storage. |
 | **Relational Database Engine (Local)** | **SQLite 3** (`sqlite3`) | Standard Library (C-Engine) | Stores verified scheme records, conditions, eligibility parameters, and document requirements with ACID guarantees and foreign-key constraints. |
 | **Relational Database Engine (Cloud)** | **PostgreSQL** (`psycopg2-binary`) | `psycopg2-binary>=2.9.9` | Enterprise cloud database adapter with automated migration script (`data/migrate_sqlite_to_postgres.py`) for production deployments on Render, Supabase, or AWS RDS. |
@@ -36,7 +36,7 @@ The system leverages a synergistic stack of generative AI, vector search, relati
 | **Image Processing Engine** | **Pillow (PIL)** | `Pillow>=10.0.0` | Validates file size (≤ 5MB), checks image formats (JPG, PNG, WEBP), and prepares in-memory byte buffers for vision AI without touching disk storage. |
 | **Data Manipulation & Analysis** | **Pandas** | `pandas>=2.0.0` | In-memory scheme filtering, tabulations, data transformations, and fallback CSV management. |
 | **Automated Testing Framework** | **Pytest** | `pytest>=7.4.0` | Runs 93 comprehensive unit tests, mock API evaluations, RAG regression tests, and end-to-end integration workflows. |
-| **Environment Configuration** | `python-dotenv` | `python-dotenv>=1.0.1` | Safely isolates API credentials (`GEMINI_API_KEY`) and database connection strings (`DATABASE_URL`) from source control. |
+| **Environment Configuration** | `python-dotenv` | `python-dotenv>=1.0.1` | Safely isolates API credentials (`GROQ_API_KEY`) and database connection strings (`DATABASE_URL`) from source control. |
 
 ---
 
@@ -65,7 +65,7 @@ flowchart TD
 
     subgraph DataLayer["💾 Dual-Engine Knowledge Base"]
         direction TB
-        SQLITE[("Local SQLite Database\ndata/drought_sahayak.db")]
+        SQLITE[("Local SQLite Database\ndata/yojna_setu.db")]
         PG[("Production PostgreSQL\n(Render / Supabase / AWS)")]
         MIG["Migration Tool\ndata/migrate_sqlite_to_postgres.py"]
         SEED["Verified Master JSON\ndata/seed_schemes.json"]
@@ -77,9 +77,9 @@ flowchart TD
         CHROMA[("ChromaDB Vector Store\ndata/chroma_db")]
         INDEX["Vector Indexer (utils/indexer.py)"]
         RET["Top-K Semantic Retriever"]
-        GEMINI["Google Gemini 3.8 Flash LLM\n(Strict Grounded Prompt)"]
-        VISION["Gemini 3.8 Flash Vision\n(In-Memory Document Inspector)"]
-        SQLITE --> INDEX --> CHROMA --> RET --> GEMINI
+        GROQ["Groq LLM\n(Strict Grounded Prompt)"]
+        VISION["Groq Vision\n(In-Memory Document Inspector)"]
+        SQLITE --> INDEX --> CHROMA --> RET --> GROQ
     end
 
     UI --> F1 & F2 & F3 & F4
@@ -89,7 +89,7 @@ flowchart TD
     DATA_ACCESS --> SQLITE & PG
     MAT -.-> DATA_ACCESS
     F3 --> RET
-    RET --> GEMINI --> UI
+    RET --> GROQ --> UI
     F4 --> VISION --> UI
 ```
 
@@ -137,7 +137,7 @@ flowchart TD
 ## 5. 📂 Comprehensive Codebase Structure
 
 ```
-Drought Sahayak/
+Yojna Setu/
 ├── app.py                            # Streamlit Application (Bilingual UI, 4 Tabs, Stepper Flow)
 ├── requirements.txt                  # Production dependencies (streamlit, google-genai, chromadb, etc.)
 ├── README.md                         # Comprehensive documentation with setup and architecture
@@ -150,7 +150,7 @@ Drought Sahayak/
 ├── .env                              # Environment configuration (excluded from git)
 │
 ├── data/
-│   ├── drought_sahayak.db            # SQLite relational database (auto-seeded on startup)
+│   ├── yojna_setu.db            # SQLite relational database (auto-seeded on startup)
 │   ├── db_config.py                  # Database environment configuration manager
 │   ├── database.py                   # Unified SQLite & PostgreSQL data layer
 │   ├── migrate_sqlite_to_postgres.py # Non-destructive data migration script
@@ -161,9 +161,9 @@ Drought Sahayak/
 ├── utils/
 │   ├── __init__.py                   # Package marker
 │   ├── matcher.py                    # 4-tier explainable rule matching engine
-│   ├── rag_engine.py                 # Grounded RAG query pipeline using Gemini 3.8 Flash
+│   ├── rag_engine.py                 # Grounded RAG query pipeline using Groq LLM
 │   ├── indexer.py                    # Vector indexing pipeline (Relational -> ChromaDB)
-│   ├── document_checker.py           # Document checklist & Gemini Vision multimodal inspector
+│   ├── document_checker.py           # Document checklist & Groq Vision multimodal inspector
 │   ├── data_loader.py                # Database query layer with caching and fallback
 │   ├── form_helpers.py               # Maharashtra districts, talukas, crops, and distress options
 │   ├── geo_and_scheme_i18n.py        # Centralized English/Marathi translation dictionaries
@@ -176,7 +176,7 @@ Drought Sahayak/
     ├── test_problem_workflow.py      # Tests for 10 distress problem routing workflows
     ├── test_i18n.py                  # Tests for bilingual dictionary coverage and fallback
     ├── test_matcher.py               # Tests for rule matching, exclusion, and missing info
-    ├── test_rag.py                   # Tests for ChromaDB retrieval, Gemini generation, & fallback
+    ├── test_rag.py                   # Tests for ChromaDB retrieval, Groq generation, & fallback
     ├── test_document_checker.py      # Tests for multimodal inspector, format checks, & security
     ├── test_database.py              # Tests for SQL schema, foreign keys, and seed integrity
     ├── test_db_config.py             # Tests for environment-driven database switching
@@ -243,8 +243,8 @@ Open **`http://localhost:8501`** in any web browser.
 
 ### 2. Environment Configuration (.env)
 ```ini
-# Google Gemini API Key for Grounded RAG & Multimodal Vision
-GEMINI_API_KEY=AIzaSy...your_gemini_api_key_here
+# Google Groq API Key for Grounded RAG & Multimodal Vision
+GROQ_API_KEY=your_groq_api_key_here
 
 # Database Selection: 'sqlite' or 'postgres'
 DB_TYPE=sqlite

@@ -32,7 +32,7 @@ def get_chroma_path() -> Path:
 
 
 def get_sqlite_path() -> Path:
-    return Path(__file__).parent.parent / "data" / "drought_sahayak.db"
+    return Path(__file__).parent.parent / "data" / "yojna_setu.db"
 
 
 def retrieve_context(query: str, k: int = 3):
@@ -103,7 +103,7 @@ def retrieve_context(query: str, k: int = 3):
 
 def generate_answer(query: str, lang: str = "en"):
     """
-    Generates a grounded answer using Google Gemini based strictly on retrieved scheme context.
+    Generates a grounded answer using Groq based strictly on retrieved scheme context.
     Supports both English and Marathi outputs based on `lang` parameter ('en' or 'mr').
     Falls back gracefully if the API fails or is not configured.
     """
@@ -152,12 +152,12 @@ def generate_answer(query: str, lang: str = "en"):
         logger.info("LLM API key missing or provider library not installed. Providing raw verified context fallback.")
         if lang == "mr":
             fallback_msg = (
-                "⚠️ एआय विश्लेषण अनुपलब्ध (API Key समाविष्ट नाही किंवा लायब्ररी आढळली नाही). "
-                "अधिकृत पडताळणी केलेली माहिती खालीलप्रमाणे आहे:\n\n"
+                "?? AI ?????? ?????? ???? (API Key ??? ???? ????? ???????? ??????? ????). "
+                "???? ?????? ?????????? ????????? ?????? ???? ???:\n\n"
             )
         else:
             fallback_msg = (
-                "⚠️ AI generation unavailable (API key missing or library not installed). "
+                "?? AI generation unavailable (API key missing or library not installed). "
                 "Here is the raw verified information:\n\n"
             )
         fallback_msg += context_text
@@ -165,7 +165,7 @@ def generate_answer(query: str, lang: str = "en"):
 
     # Strict grounded prompt preserving ethical principles & loan waiver policy
     lang_instruction = (
-        "Respond completely and fluently in Marathi (मराठी) using clear, respectful, and accessible terminology for farmers. "
+        "Respond completely and fluently in Marathi (?????) using clear, respectful, and accessible terminology for farmers. "
         "Keep official scheme names (like PMFBY, SDRF, PoCRA), GR numbers, and portal URLs verbatim."
         if lang == "mr"
         else "Respond clearly, respectfully, and concisely in English."
@@ -197,7 +197,7 @@ Farmer Query:
 {query}
 """
 
-    provider_name = "Groq" if use_groq else "Gemini"
+    provider_name = "Groq" if use_groq else "Groq"
     try:
         if use_groq:
             client = groq.Groq(api_key=active_key)
@@ -215,7 +215,7 @@ Farmer Query:
         else:
             client = genai.Client(api_key=active_key)
             response = client.models.generate_content(
-                model=os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"),
+                model=os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),
                 contents=prompt,
             )
             return response.text, unique_sources
@@ -226,17 +226,17 @@ Farmer Query:
         
         # Categorize user-facing message based on root cause
         if "API_KEY_INVALID" in err_msg or "invalid" in err_msg.lower() and "key" in err_msg.lower() or "401" in err_msg:
-            reason = f"The configured {provider_name} API Key is invalid or unauthorized." if lang != "mr" else f"दिलेली {provider_name} API Key अवैध किंवा अमान्य आहे."
+            reason = f"The configured {provider_name} API Key is invalid or unauthorized." if lang != "mr" else f"???????? ?????? {provider_name} API Key ???? ????? ??????? ???."
         elif "quota" in err_msg.lower() or "429" in err_msg or "rate limit" in err_msg.lower():
-            reason = f"{provider_name} API quota exceeded or rate limit reached." if lang != "mr" else f"{provider_name} API मर्यादा संपली आहे."
+            reason = f"{provider_name} API quota exceeded or rate limit reached." if lang != "mr" else f"{provider_name} API ???? ????? ????? ??? ????? ????? ???."
         elif "timeout" in err_msg.lower() or "deadline" in err_msg.lower():
-            reason = "API request timed out." if lang != "mr" else "API विनंती वेळ संपली (Timeout)."
+            reason = "API request timed out." if lang != "mr" else "API ?????? ??? ????? (Timeout)."
         else:
-            reason = f"API error ({type(e).__name__})" if lang != "mr" else f"API त्रुटी ({type(e).__name__})"
+            reason = f"API error ({type(e).__name__})" if lang != "mr" else f"API ?????? ({type(e).__name__})"
 
         if lang == "mr":
-            fallback_msg = f"⚠️ एआय निर्मिती अयशस्वी ({reason}). अधिकृत पडताळणी केलेली माहिती खालीलप्रमाणे आहे:\n\n"
+            fallback_msg = f"?? AI ?????? ??????? ???? ({reason}). ???? ?????? ?????????? ????????? ?????? ???? ???:\n\n"
         else:
-            fallback_msg = f"⚠️ AI generation failed ({reason}). Here is the raw verified information:\n\n"
+            fallback_msg = f"?? AI generation failed ({reason}). Here is the raw verified information:\n\n"
         fallback_msg += context_text
         return fallback_msg, unique_sources

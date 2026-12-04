@@ -18,7 +18,7 @@ def test_analyze_document_no_api_key(mock_env_get):
 @patch("utils.document_checker.os.environ.get")
 @patch("utils.document_checker.genai.Client")
 def test_analyze_document_success_match(mock_client_class, mock_env_get, mock_image_open):
-    """Test when Gemini correctly identifies the document as a match."""
+    """Test when Groq correctly identifies the document as a match."""
     mock_env_get.return_value = "fake_key"
     
     # Mock PIL Image
@@ -44,7 +44,7 @@ def test_analyze_document_success_match(mock_client_class, mock_env_get, mock_im
 @patch("utils.document_checker.os.environ.get")
 @patch("utils.document_checker.genai.Client")
 def test_analyze_document_success_no_match(mock_client_class, mock_env_get, mock_image_open):
-    """Test when Gemini identifies the document as NOT a match."""
+    """Test when Groq identifies the document as NOT a match."""
     mock_env_get.return_value = "fake_key"
     
     mock_img = MagicMock()

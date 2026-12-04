@@ -11,7 +11,7 @@ Safety Guarantees:
 
 Usage:
   # 1. Configure DATABASE_URL in your .env or environment:
-  #    DATABASE_URL=postgresql://user:password@localhost:5432/drought_sahayak
+  #    DATABASE_URL=postgresql://user:password@localhost:5432/yojna_setu
   # 2. Run migration:
   #    python data/migrate_sqlite_to_postgres.py
 """
@@ -198,7 +198,7 @@ def migrate_to_postgres(
 
 
 if __name__ == "__main__":
-    print("🌾 DroughtSahayak AI — Database Migration to PostgreSQL")
+    print("🌾 Yojna Setu AI — Database Migration to PostgreSQL")
     print("---------------------------------------------------------")
     config = get_db_config()
     print(f"Target DB Type: {config['db_type']}")

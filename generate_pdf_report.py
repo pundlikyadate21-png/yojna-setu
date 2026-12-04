@@ -200,7 +200,7 @@ def build_pdf_report(output_filename="PROJECT_FINAL_REPORT.pdf"):
     story.append(Paragraph("• <b>Language Barriers:</b> Bureaucratic terminology creates friction for Marathi-speaking rural populations.", bullet_style))
     story.append(Paragraph(
         "<b>Yojna Setu AI</b> solves these bottlenecks by combining deterministic 4-tier rule matching, "
-        "grounded Retrieval-Augmented Generation (RAG) via Google Gemini 3.8 Flash, in-memory multimodal "
+        "grounded Retrieval-Augmented Generation (RAG) via Groq LLM, in-memory multimodal "
         "computer vision document inspection, and native Marathi-English bilingual localization.",
         body_style
     ))
@@ -222,13 +222,13 @@ def build_pdf_report(output_filename="PROJECT_FINAL_REPORT.pdf"):
         ],
         [
             Paragraph("Primary LLM", table_cell_bold),
-            Paragraph("Google Gemini 3.8 Flash", table_cell_style),
-            Paragraph("gemini-3.8-flash (GenAI API)", table_cell_style),
+            Paragraph("Groq LLM", table_cell_style),
+            Paragraph("llama-3.3-70b-versatile (GenAI API)", table_cell_style),
             Paragraph("Powers Grounded RAG Assistant with strict anti-hallucination prompt in English & Marathi.", table_cell_style)
         ],
         [
             Paragraph("Multimodal Vision", table_cell_bold),
-            Paragraph("Gemini 3.8 Flash Vision", table_cell_style),
+            Paragraph("Groq Vision", table_cell_style),
             Paragraph("models.generate_content (image)", table_cell_style),
             Paragraph("In-memory visual layout inspection of 7/12, Aadhaar, and Panchnamas with zero disk retention.", table_cell_style)
         ],
@@ -302,7 +302,7 @@ def build_pdf_report(output_filename="PROJECT_FINAL_REPORT.pdf"):
     story.append(Paragraph("• <b>Layer 2 (Validation):</b> Strict validation module verifying input districts, crops, ISO dates, and HTTPS source URLs.", bullet_style))
     story.append(Paragraph("• <b>Layer 3 (Decision Engine):</b> 4-Tier rule evaluation (Location & Taluka, Crop suitability, Distress need, Insurance preconditions).", bullet_style))
     story.append(Paragraph("• <b>Layer 4 (Knowledge Base):</b> Dual-engine relational storage (SQLite/PostgreSQL) and ChromaDB persistent vector index.", bullet_style))
-    story.append(Paragraph("• <b>Layer 5 (Inference & Multimodal Vision):</b> Grounded Gemini 3.8 Flash RAG engine and zero-retention document inspector.", bullet_style))
+    story.append(Paragraph("• <b>Layer 5 (Inference & Multimodal Vision):</b> Grounded Groq LLM RAG engine and zero-retention document inspector.", bullet_style))
     story.append(Spacer(1, 8))
 
     # Innovation
@@ -420,7 +420,7 @@ def build_pdf_report(output_filename="PROJECT_FINAL_REPORT.pdf"):
     story.append(Paragraph("    - <code>test_workflow_e2e.py</code>: Full Beed district farmer journey (end-to-end).", bullet_style))
     story.append(Paragraph("    - <code>test_i18n.py</code>: Bilingual dictionary complete coverage (English + Marathi).", bullet_style))
     story.append(Paragraph("    - <code>test_problem_workflow.py</code>: 10 farmer distress problem routing workflows.", bullet_style))
-    story.append(Paragraph("    - <code>test_rag.py</code>: ChromaDB vector retrieval, Gemini generation & no-API fallback.", bullet_style))
+    story.append(Paragraph("    - <code>test_rag.py</code>: ChromaDB vector retrieval, Groq generation & no-API fallback.", bullet_style))
     story.append(Paragraph("    - <code>test_document_checker.py</code>: Multimodal in-memory inspector & 5MB file limit.", bullet_style))
     story.append(Paragraph("    - <code>test_database.py & test_db_config.py</code>: Dual SQLite/Postgres schemas & migrations.", bullet_style))
     story.append(Spacer(1, 8))

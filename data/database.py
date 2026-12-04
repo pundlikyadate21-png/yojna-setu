@@ -1,5 +1,5 @@
 """
-database.py — Unified Database Manager (SQLite & PostgreSQL) for DroughtSahayak AI.
+database.py — Unified Database Manager (SQLite & PostgreSQL) for Yojna Setu AI.
 
 This module sets up and manages the relational schema:
   - Table: schemes (Core details, relief category, source type, talukas, period, verification)
@@ -33,7 +33,7 @@ except ImportError:
     PSYCOPG2_AVAILABLE = False
 
 
-DEFAULT_DB_FILENAME = "drought_sahayak.db"
+DEFAULT_DB_FILENAME = "yojna_setu.db"
 
 
 def get_default_db_path() -> str:

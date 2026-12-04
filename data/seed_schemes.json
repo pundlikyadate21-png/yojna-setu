@@ -1,10 +1,10 @@
 {
     "_metadata": {
-        "description": "Structured scheme knowledge base for DroughtSahayak AI Phase 6/7.",
+        "description": "Structured scheme knowledge base for Yojna Setu AI Phase 6/7.",
         "data_warning": "POLICY: Only schemes with 'data_verified: true' and valid 'last_verified_date' are used for verified farmer recommendations. Schemes with 'data_verified: false' or 'is_expired: true' are strictly unverified prototype samples or historical records.",
         "version": "3.0",
         "last_updated": "2026-10-09",
-        "maintainer": "DroughtSahayak AI - Academic Prototype"
+        "maintainer": "Yojna Setu AI - Academic Prototype"
     },
     "schemes": [
         {

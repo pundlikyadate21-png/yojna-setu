@@ -1,5 +1,5 @@
 """
-i18n.py — Internationalization and Localization Module for DroughtSahayak AI.
+i18n.py — Internationalization and Localization Module for Yojna Setu AI.
 
 Provides English and Marathi translations for all UI components:
   - Welcome banner and feature highlights
@@ -184,8 +184,8 @@ TRANSLATIONS: Dict[str, Dict[str, str]] = {
         "trust_guarantee_title": "🛡️ Trust Guarantee",
         "trust_guarantee_text": "Only verified, active Government Schemes are prioritized. Expired or unverified records are clearly flagged.",
         "system_status_header": "🔌 System & AI Status",
-        "gemini_ready": "⚡ Groq AI (LPU Ultra-Fast): Ready",
-        "gemini_fallback": "ℹ️ Groq AI: Fallback Mode (No API key)",
+        "groq_ready": "⚡ Groq AI (LPU Ultra-Fast): Ready",
+        "groq_fallback": "ℹ️ Groq AI: Fallback Mode (No API key)",
         "chroma_ready": "📚 ChromaDB: Ready",
         "chroma_missing": "❌ ChromaDB: Missing",
         "api_key_expander": "🔑 Configure Groq API Key",
@@ -571,8 +571,8 @@ TRANSLATIONS: Dict[str, Dict[str, str]] = {
         "trust_guarantee_title": "🛡️ विश्वासार्हता हमी",
         "trust_guarantee_text": "केवळ अधिकृत व सक्रिय शासकीय योजनाच दाखवल्या जातात. जुनी किंवा अपूर्ण माहिती स्पष्टपणे वेगळी केली जाते.",
         "system_status_header": "🔌 प्रणाली व AI स्थिती",
-        "gemini_ready": "⚡ Groq AI (अतिजलद LPU): सक्रिय",
-        "gemini_fallback": "ℹ️ Groq AI: ऑफलाईन मोड (API की नाही)",
+        "groq_ready": "⚡ Groq AI (अतिजलद LPU): सक्रिय",
+        "groq_fallback": "ℹ️ Groq AI: ऑफलाईन मोड (API की नाही)",
         "chroma_ready": "📚 क्रोमा डेटाबेस: सज्ज",
         "chroma_missing": "❌ क्रोमा डेटाबेस: उपलब्ध नाही",
         "api_key_expander": "🔑 Groq API Key प्रविष्ट करा",

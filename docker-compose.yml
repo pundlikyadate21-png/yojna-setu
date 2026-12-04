@@ -4,10 +4,10 @@ services:
   # 1. PostgreSQL Database Service
   db:
     image: postgres:16-alpine
-    container_name: drought_sahayak_postgres
+    container_name: yojna_setu_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${DB_NAME:-drought_sahayak}
+      POSTGRES_DB: ${DB_NAME:-yojna_setu}
       POSTGRES_USER: ${DB_USER:-postgres}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres_secure_pass_2026}
     ports:
@@ -15,25 +15,25 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-drought_sahayak}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-yojna_setu}"]
       interval: 10s
       timeout: 5s
       retries: 5
 
-  # 2. DroughtSahayak AI Streamlit Application
+  # 2. Yojna Setu AI Streamlit Application
   app:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: drought_sahayak_app
+    container_name: yojna_setu_app
     restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
     environment:
       DB_TYPE: postgres
-      DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres_secure_pass_2026}@db:5432/${DB_NAME:-drought_sahayak}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      DATABASE_URL: postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-postgres_secure_pass_2026}@db:5432/${DB_NAME:-yojna_setu}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
     ports:
       - "8501:8501"
     volumes:

@@ -37,7 +37,7 @@ Yojna Setu AI is architected with a **Dual-Engine Database Layer**:
                      └──────────────────┘            └──────────────────┘
 ```
 
-- **Local Development / Testing:** Default SQLite database (`data/drought_sahayak.db`) requires zero external setup.
+- **Local Development / Testing:** Default SQLite database (`data/yojna_setu.db`) requires zero external setup.
 - **Production Deployment:** Managed PostgreSQL (e.g., Supabase, Neon, Render, Railway, AWS RDS) for high concurrency, durability, and seamless scaling.
 
 ---
@@ -47,8 +47,8 @@ Yojna Setu AI is architected with a **Dual-Engine Database Layer**:
 Create a `.env` file (or configure environment variables in your cloud dashboard):
 
 ```ini
-# --- Google Gemini API (For RAG AI Assistant & Multimodal OCR) ---
-GEMINI_API_KEY=your_actual_gemini_api_key_here
+# --- Google Groq API (For RAG AI Assistant & Multimodal OCR) ---
+GROQ_API_KEY=your_actual_groq_api_key_here
 
 # --- Database Selection ---
 DB_TYPE=postgres
@@ -59,7 +59,7 @@ DATABASE_URL=postgresql://postgres:your_password@db_host.supabase.co:5432/postgr
 # --- Or Individual PostgreSQL Parameters (Option B) ---
 # DB_HOST=localhost
 # DB_PORT=5432
-# DB_NAME=drought_sahayak
+# DB_NAME=yojna_setu
 # DB_USER=postgres
 # DB_PASSWORD=your_password
 ```
@@ -86,7 +86,7 @@ DATABASE_URL="your_cloud_postgres_uri" python data/migrate_sqlite_to_postgres.py
 3. Select your repository, branch `main`, and main file `app.py`.
 4. Under **Advanced Settings ➡️ Secrets**, add:
    ```toml
-   GEMINI_API_KEY = "your_actual_gemini_api_key"
+   GROQ_API_KEY = "your_actual_groq_api_key"
    DB_TYPE = "postgres"
    DATABASE_URL = "your_cloud_postgres_uri"
    ```
@@ -127,7 +127,7 @@ docker-compose down
 3. Set **Build Command:** `pip install -r requirements.txt`.
 4. Set **Start Command:** `streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`.
 5. Add Environment Variables:
-   - `GEMINI_API_KEY`: your key.
+   - `GROQ_API_KEY`: your key.
    - `DB_TYPE`: `postgres` (link Render PostgreSQL instance).
    - `DATABASE_URL`: `Internal Database URL` provided by Render PostgreSQL.
 
