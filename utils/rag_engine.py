@@ -152,12 +152,12 @@ def generate_answer(query: str, lang: str = "en"):
         logger.info("LLM API key missing or provider library not installed. Providing raw verified context fallback.")
         if lang == "mr":
             fallback_msg = (
-                "?? AI ?????? ?????? ???? (API Key ??? ???? ????? ???????? ??????? ????). "
-                "???? ?????? ?????????? ????????? ?????? ???? ???:\n\n"
+                "AI जनरेशन उपलब्ध नाही (API Key सेट नाही किंवा लायब्ररी इन्स्टॉल नाही). "
+                "खाली अधिकृत नोंदींमधील पडताळलेली माहिती दिली आहे:\n\n"
             )
         else:
             fallback_msg = (
-                "?? AI generation unavailable (API key missing or library not installed). "
+                "AI generation unavailable (API key missing or library not installed). "
                 "Here is the raw verified information:\n\n"
             )
         fallback_msg += context_text
@@ -165,7 +165,7 @@ def generate_answer(query: str, lang: str = "en"):
 
     # Strict grounded prompt preserving ethical principles & loan waiver policy
     lang_instruction = (
-        "Respond completely and fluently in Marathi (?????) using clear, respectful, and accessible terminology for farmers. "
+        "Respond completely and fluently in Marathi (मराठी) using clear, respectful, and accessible terminology for farmers. "
         "Keep official scheme names (like PMFBY, SDRF, PoCRA), GR numbers, and portal URLs verbatim."
         if lang == "mr"
         else "Respond clearly, respectfully, and concisely in English."
@@ -226,17 +226,17 @@ Farmer Query:
         
         # Categorize user-facing message based on root cause
         if "API_KEY_INVALID" in err_msg or "invalid" in err_msg.lower() and "key" in err_msg.lower() or "401" in err_msg:
-            reason = f"The configured {provider_name} API Key is invalid or unauthorized." if lang != "mr" else f"???????? ?????? {provider_name} API Key ???? ????? ??????? ???."
+            reason = f"The configured {provider_name} API Key is invalid or unauthorized." if lang != "mr" else f"कॉन्फिगर केलेली {provider_name} API Key अवैध किंवा अनधिकृत आहे."
         elif "quota" in err_msg.lower() or "429" in err_msg or "rate limit" in err_msg.lower():
-            reason = f"{provider_name} API quota exceeded or rate limit reached." if lang != "mr" else f"{provider_name} API ???? ????? ????? ??? ????? ????? ???."
+            reason = f"{provider_name} API quota exceeded or rate limit reached." if lang != "mr" else f"{provider_name} API कोटा संपला किंवा रेट लिमिट गाठली आहे."
         elif "timeout" in err_msg.lower() or "deadline" in err_msg.lower():
-            reason = "API request timed out." if lang != "mr" else "API ?????? ??? ????? (Timeout)."
+            reason = "API request timed out." if lang != "mr" else "API विनंतीची वेळ संपली (Timeout)."
         else:
-            reason = f"API error ({type(e).__name__})" if lang != "mr" else f"API ?????? ({type(e).__name__})"
+            reason = f"API error ({type(e).__name__})" if lang != "mr" else f"API त्रुटी ({type(e).__name__})"
 
         if lang == "mr":
-            fallback_msg = f"?? AI ?????? ??????? ???? ({reason}). ???? ?????? ?????????? ????????? ?????? ???? ???:\n\n"
+            fallback_msg = f"AI जनरेशन अयशस्वी झाले ({reason}). खाली अधिकृत नोंदींमधील पडताळलेली माहिती दिली आहे:\n\n"
         else:
-            fallback_msg = f"?? AI generation failed ({reason}). Here is the raw verified information:\n\n"
+            fallback_msg = f"AI generation failed ({reason}). Here is the raw verified information:\n\n"
         fallback_msg += context_text
         return fallback_msg, unique_sources

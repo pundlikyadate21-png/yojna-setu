@@ -1,4 +1,4 @@
-﻿# ðŸŒ¾ Yojna Setu AI (à¤¯à¥‹à¤œà¤¨à¤¾ à¤¸à¥‡à¤¤à¥‚)
+# 🌾 Yojna Setu AI (योजना सेतू)
 ### *Bridging Maharashtra's Farmers to Drought Relief & Government Schemes via Explainable Agentic AI*
 
 <div align="center">
@@ -135,7 +135,7 @@ flowchart TD
     end
 
     subgraph LLM ["âš¡ External AI APIs"]
-        GROQ["?? Groq LLM
+        GROQ["Groq LLM
 (Chat & Vision)"]
     end
 
